@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <title>Tabla dinámica con JavaScript</title>
+</head>
+<body>
+  <section>
+  <h2>Div que se mueve y cambia de color</h2>
+  <div id="miDiv"></div>
+</section>
+
+  <script>
+  const miDiv = document.getElementById("miDiv");
+
+miDiv.addEventListener("click", () => {
+
+  const anchoPantalla = window.innerWidth - miDiv.offsetWidth;
+  const altoPantalla = window.innerHeight - miDiv.offsetHeight;
+
+  const nuevaX = Math.floor(Math.random() * anchoPantalla);
+  const nuevaY = Math.floor(Math.random() * altoPantalla);
+
+  miDiv.style.left = nuevaX + "px";
+  miDiv.style.top = nuevaY + "px";
+
+  
+  const colorAleatorio = `rgb(${Math.floor(Math.random()*256)}, ${Math.floor(Math.random()*256)}, ${Math.floor(Math.random()*256)})`;
+  miDiv.style.backgroundColor = colorAleatorio;
+});
+  </script>
+  <style>
+  * {
+    font-family: "Inter";
+   }
+
+   body {
+    background-color: oklch(14.1% 0.005 285.823);
+    color: white;
+    text-align: center;
+   }
+  #miDiv {
+    width: 100px;
+    height: 100px;
+    background-color: red;
+    position: absolute; 
+    
+    border-radius: 1rem;
+    top: 50px; 
+    left: 50px;
+    cursor: pointer;
+    transition:all 1s;
+  }
+</style>
+
+</body>
+</html>

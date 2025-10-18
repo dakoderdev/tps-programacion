@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulacion del DOM</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "inter", "sans-serif";
+    }
+
+    body {
+        padding: 2rem 3rem;
+    }
+
+    h1 {
+        padding-bottom: 2.5rem;
+        font-weight: 800;
+    }
+
+    section {
+        display:flex;
+        gap: 0.5rem;
+        padding-top: 0.5rem;
+        padding-bottom: 1.5rem;
+    }
+    
+    input, button, select {
+        border-radius: 0.5rem;
+        padding: 0.625rem 1rem;
+    }
+
+    input, select {
+        background-color: #f0f0f0; 
+        border: 1px solid #ccc;
+    }
+
+    select {
+        width: fit-content;
+    }
+
+    button {
+        background-color: #071036; 
+        color: white; 
+        border: none;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #051422;
+    }
+
+    ul:has(li), ol:has(li) {
+        padding-bottom: 1rem;
+        padding-left: 2rem;
+    }
+</style>
+<body>
+    <h1>Manipulacion del DOM con JavaScript</h1>
+    
+    <section>
+    <input type="text" id="opcionSelect" placeholder="Nueva opcion">
+    <button id="btnSelect">Agregar opcion</button>
+    <select id="select"></select>
+    </section>
+    <section>
+    <input type="text" id="itemUl" placeholder="Nuevo item">
+    <button id="btnUl">Agregar a Ul</button>
+    </section>
+    <ul id="ul"></ul>
+
+    <section>
+    <input type="text" id="itemOl" placeholder="Nuevo item">
+    <button id="btnOl">Agregar a Ol</button>
+    </section>
+    <ol id="ol"></ol>
+
+    <script>
+    function addInputIntoElement(input, containerElement) {
+        const valor = input.value.trim();
+        const type = containerElement.tagName === "SELECT" ? "option" : "li";
+        if (valor !== "") {
+            const nuevoElemento = document.createElement(type);
+            nuevoElemento.textContent = valor;
+            containerElement.appendChild(nuevoElemento);
+            input.value = "";
+        }
+    }
+
+    const inputSelect = document.getElementById("opcionSelect");
+    const btnSelect = document.getElementById("btnSelect");
+    const select = document.getElementById("select");
+
+    btnSelect.addEventListener("click", () => {
+        addInputIntoElement(inputSelect, select); 
+    });
+
+    const inputUl = document.getElementById("itemUl");
+    const btnUl = document.getElementById("btnUl");
+    const ul = document.getElementById("ul");
+
+    btnUl.addEventListener("click", () => {
+        addInputIntoElement(inputUl, ul); 
+    });
+
+    const inputOl = document.getElementById("itemOl");
+    const btnOl = document.getElementById("btnOl");
+    const ol = document.getElementById("ol");
+
+    btnOl.addEventListener("click", () => {
+        addInputIntoElement(inputOl, ol); 
+    });
+    </script>
+</body>
+</html>
